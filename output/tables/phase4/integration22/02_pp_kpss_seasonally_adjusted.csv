@@ -1,0 +1,13 @@
+"series","transformation","test","deterministic_model","statistic","critical_1pct","critical_5pct","critical_10pct","reject_null_5pct"
+"China","log_level","PP","trend",-2.08933325589079,-4.20916949375411,-3.52788665351742,-3.1948835634451,FALSE
+"China","log_level","KPSS","trend",0.150464762157826,0.216,0.146,0.119,TRUE
+"AP_Other","log_level","PP","trend",-2.46939166774218,-4.20916949375411,-3.52788665351742,-3.1948835634451,FALSE
+"AP_Other","log_level","KPSS","trend",0.0518787437508134,0.216,0.146,0.119,FALSE
+"China_AP_Other","log_ratio","PP","constant",-2.35482512393219,-3.60655128205128,-2.93780151216305,-2.60691722550953,FALSE
+"China_AP_Other","log_ratio","KPSS","constant",0.504661288034369,0.739,0.463,0.347,TRUE
+"China","first_difference","PP","constant",-3.86433777548933,-3.61162465373961,-2.93994210526316,-2.60804459833795,TRUE
+"China","first_difference","KPSS","constant",0.082566117299811,0.739,0.463,0.347,FALSE
+"AP_Other","first_difference","PP","constant",-4.49702621382738,-3.61162465373961,-2.93994210526316,-2.60804459833795,TRUE
+"AP_Other","first_difference","KPSS","constant",0.0474164167719263,0.739,0.463,0.347,FALSE
+"China_AP_Other","first_difference","PP","constant",-6.81363403586636,-3.61162465373961,-2.93994210526316,-2.60804459833795,TRUE
+"China_AP_Other","first_difference","KPSS","constant",0.277220104225025,0.739,0.463,0.347,FALSE

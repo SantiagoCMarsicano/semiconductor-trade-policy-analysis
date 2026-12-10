@@ -1,0 +1,4 @@
+"specification","deterministic_terms","break_quarter","observations","selected_lag","adf_statistic","BIC","bootstrap_p_value","bootstrap_MCSE","reject_5pct","reject_10pct","replications"
+"Block 3 - original","Seasonal dummies + constant",NA,40,0,-2.55725503504554,-102.856353876905,0.093,0.00918428004799505,FALSE,TRUE,999
+"Block 4A - linear trend, no break","Seasonal dummies + linear trend",NA,40,0,-2.29898805717507,-99.4349718717988,0.316,0.0147018366199601,FALSE,FALSE,999
+"Block 4B - fixed change in drift","Seasonal dummies + post-break step","2018Q3",40,0,-1.89738779089561,-99.3045956218725,0.346,0.0150427391122761,FALSE,FALSE,999

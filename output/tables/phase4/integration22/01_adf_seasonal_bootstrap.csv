@@ -1,0 +1,7 @@
+"series","transformation","deterministic","observations","selected_lag","adf_statistic","BIC","bootstrap_p_value","bootstrap_MCSE","bootstrap_reject_5pct","bootstrap_reject_10pct","replications"
+"China","log_level","trend",40,1,-2.89531697649909,-76.1865989630988,0.18,0.01214907403879,FALSE,FALSE,999
+"AP_Other","log_level","trend",40,2,-3.18232986360101,-92.8600523686397,0.111,0.00993373041711924,FALSE,FALSE,999
+"China_AP_Other","log_ratio","constant",40,0,-2.55725503504554,-102.856353876905,0.093,0.00918428004799505,FALSE,TRUE,999
+"China","first_difference","constant",39,0,-3.47997681996687,-70.12735906728,0.013,0.00358203852575597,TRUE,TRUE,999
+"AP_Other","first_difference","constant",39,0,-3.82706492977955,-88.1932304017948,0.009,0.00298646948753876,TRUE,TRUE,999
+"China_AP_Other","first_difference","constant",39,0,-6.01968101667047,-92.2427041059579,0.001,0.000999499874937461,TRUE,TRUE,999

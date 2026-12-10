@@ -1,0 +1,2 @@
+"observations","selected_ADF_lag","residual_sd","acf_lag1","acf_lag2","acf_lag3","acf_lag4","ljung_box_lag8_statistic","ljung_box_lag8_df","ljung_box_lag8_p","residual_serial_correlation_warning"
+35,0,0.0465962994906992,-0.110342536896991,0.00699543750086158,0.0631708840170601,-0.0764307629067457,4.23769557248697,8,0.835066117427386,FALSE
