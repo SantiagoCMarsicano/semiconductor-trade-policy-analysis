@@ -1,7 +1,9 @@
 # Semiconductors II — Economic framework for Phase 3C
 
+**English** | [Español](../ES/phase3c_economic_framework_ES.md)
+
 **Approved: 18 November 2026.**
-This document defines the economic question, variables, hypotheses, limits and general empirical approach of Phase 3C. The econometric protocol (exact specifications, statistical hypotheses, inference, power and sensitivity analyses) is a separate document: [`docs/phase3c_protocol.md`](phase3c_protocol.md).
+This document defines the economic question, variables, hypotheses, limits and general empirical approach of Phase 3C. The econometric protocol (exact specifications, statistical hypotheses, inference, power and sensitivity analyses) is a separate document: [`docs/EN/phase3c_protocol.md`](phase3c_protocol.md).
 
 **Guiding principle:** this framework does not anticipate any result. The investigation must be able to conclude with a negative, positive, transitory or statistically indistinguishable-from-zero association, and any of these outcomes is informative.
 
@@ -13,7 +15,7 @@ This document defines the economic question, variables, hypotheses, limits and g
 
 **Main Phase 3C question:**
 
-> **How did China's share of semiconductor shipments destined for Asia-Pacific evolve between 2015 and 2024, and what changes are observed around the main trade and technology policies of the U.S.–China rivalry?**
+> **How did China's share of semiconductor shipments destined for Asia Pacific evolve between 2015 and 2024, and what changes are observed around the main trade and technology policies of the U.S.–China rivalry?**
 
 **Secondary questions:**
 
@@ -30,7 +32,7 @@ This document defines the economic question, variables, hypotheses, limits and g
 - **Coverage.** WSTS incorporates **estimates for non-participating companies** to represent the total market. It cannot be assumed that Chinese manufacturers are automatically excluded from the statistics.
 - **Definition of China.** According to the *WSTS Product Classification 2021* (p. 25, section 4):
   - **Asia Pacific/China:** People's Republic of China, **including Hong Kong and Macau**.
-  - **Asia Pacific/All Other:** the rest of Asia-Pacific, including Taiwan, Korea, Singapore, Malaysia, Vietnam and India, among others.
+  - **Asia Pacific/All Other:** the rest of Asia Pacific, including Taiwan, Korea, Singapore, Malaysia, Vietnam and India, among others.
 - **Stability of the definition.** An earlier WSTS classification, available in the 2018 SIA archive, uses the same territorial grouping (China with Hong Kong and Macau; "All Other" with Taiwan, Korea, Singapore, Malaysia, India, Australia and New Zealand, among others) and the same ship-to criterion, including when the destination is a distributor. This reduces uncertainty about the stability of the definitions, although it does not formally demonstrate that they were unchanged in every year of 2015–2024.
 - **Units.** Current U.S. dollars.
 
@@ -38,7 +40,7 @@ This document defines the economic question, variables, hypotheses, limits and g
 
 **y = log(China / Asia Pacific Other)**, quarterly series with a **homogeneous 12-month revision horizon**, 2015Q1–2024Q4: each observation comes from a different release, but all with the same relative age (the value published 12 months after the reference month).
 
-It measures the **regional distribution of semiconductor shipment destinations within Asia-Pacific**. It is the outcome of interest in its own right: if destinations were reallocated between China and the rest of Asia, the ratio is precisely the measure of that reallocation. It is **not** presented as "treated group minus control group".
+It measures the **regional distribution of semiconductor shipment destinations within Asia Pacific**. It is the outcome of interest in its own right: if destinations were reallocated between China and the rest of Asia, the ratio is precisely the measure of that reallocation. It is **not** presented as "treated group minus control group".
 
 ### 2.3 What the indicator observes and what it does not
 
@@ -183,7 +185,7 @@ Many events, anticipation terms, lags and controls will not be estimated simulta
 | **Economic interpretation** | Which mechanisms are compatible with that pattern? | "The pattern is compatible with a reallocation of destinations; it does not distinguish between relocation, substitution or demand changes" |
 | **Causal attribution** | Can the change be attributed to the policy? | Outside the current scope, except under explicit assumptions and additional data |
 
-**Outside the scope of the current data:** firm causality; separating relocation, substitution, demand and logistics; effects on production, employment or welfare; conclusions about the United States as a country ("America" is a region).
+**Outside the scope of the current data:** firm causality; separating relocation, substitution, demand and logistics; effects on production, employment or welfare; conclusions about the United States as a country ("Americas" is a region).
 
 **Possible extension, not a requirement:** trade data (UN Comtrade, U.S. Census) to assess whether regional signals relate to shifts in assembly or imports (HS 8542 for chips; HS 8471/8517 for computers and phones; HS 8486 for equipment).
 
@@ -193,13 +195,15 @@ Many events, anticipation terms, lags and controls will not be estimated simulta
 - **Phase 3A:** quarterly growth models **did not corroborate** a permanent change in mean growth around 2018. This does not invalidate all previously estimated trend breaks, because different hypotheses were being tested. It also showed that in the China / Asia Pacific Other ratio, after controlling for seasonality, quarterly changes show no significant autocorrelation, which makes the model in section 5 viable.
 - **Phase 3B:** the documented chronology from which event dates are taken.
 
-## 9. Next steps
+## 9. Next steps as originally planned
 
 1. Pending verifications:
    - stability of the WSTS regional definition: **favourable evidence** (the 2018 and 2021 classifications coincide); year-by-year formal verification remains open;
    - add to the Phase 3B registry the 2018 and 2021 WSTS classifications and the USITC documentation on the suspension of List 4B.
-2. Draft and freeze the **Phase 3C econometric protocol** (`docs/phase3c_protocol.md`): exact estimands, power assessment, inference method and comparisons fixed before running the new models.
+2. Draft and freeze the **Phase 3C econometric protocol** (`docs/EN/phase3c_protocol.md`): exact estimands, power assessment, inference method and comparisons fixed before running the new models.
 3. Only then, write and run Script 20.
+
+This section records the next steps as they were set out in the framework approved on 18 November 2026. For the subsequent empirical results, see the Phase 3C protocol and results report.
 
 ---
 

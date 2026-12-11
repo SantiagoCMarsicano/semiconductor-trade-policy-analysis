@@ -1,5 +1,7 @@
 # Phase 3B — Evidence-based timeline guide, 2014–2026
 
+**English** | [Español](../ES/phase3b_timeline_guide_ES.md)
+
 **Cut-off date: 14 November 2026**
 
 This guide closes the historical/documentary stage of Semiconductors II. It does **not** select causal treatment dates automatically. The policy chronology was constructed after the Phase 3A endogenous breakpoint analysis.
@@ -11,7 +13,7 @@ This guide closes the historical/documentary stage of Semiconductors II. It does
 - **TECH WAR** — restrictions on firms, technology, equipment, know-how or access.
 - **INDUSTRIAL POLICY** — subsidies, domestic-capacity strategy or supply-chain policy.
 - **CONFOUNDER** — major non-policy market shock.
-- **OUR RESULT** — endogenous breakpoint estimated by Semiconductors II.
+- **EXPLORATORY BREAK ESTIMATES** — initial level-trend breakpoint estimates; not confirmed structural breaks.
 - **CURRENT STATE** — post-sample institutional context.
 
 ---
@@ -37,7 +39,7 @@ Broader advanced-manufacturing strategy with important semiconductor implication
 **Academic comparison**
 Bown & Wang (2024) place Chinese semiconductor support within the broader return of modern industrial policy.
 
-### 2015–2016 — OUR RESULT
+### 2015–2016 — EXPLORATORY BREAK ESTIMATES
 WSTS Asia Pacific and Worldwide log-trend breakpoints appear around **Dec 2015**; the China 3MMA layer later shows a candidate break around **Dec 2016**.
 
 **Interpretation**
@@ -83,9 +85,9 @@ USTR: https://ustr.gov/about-us/policy-offices/press-office/press-releases/2018/
 ### 24 Sep 2018 — List 3 — TRADE WAR
 A much larger tariff tranche takes effect, intensifying the conflict.
 
-### Nov–Dec 2018 — OUR RESULT
+### Nov–Dec 2018 — EXPLORATORY BREAK ESTIMATES
 Estimated primary log-trend breakpoints:
-- America: **Nov 2018**
+- Americas: **Nov 2018**
 - Asia Pacific: **Nov 2018**
 - Worldwide: **Nov 2018**
 - Japan: **Dec 2018**
@@ -93,6 +95,8 @@ Estimated primary log-trend breakpoints:
 
 **Interpretation**
 The temporal proximity to tariff escalation is important, but the simultaneous semiconductor-cycle deterioration is a major competing explanation.
+
+**Phase 3A reassessment.** The subsequent quarterly dynamic supF bootstrap found no evidence of a single conditional-mean shift in any of the three primary series after Holm adjustment (WSTS Worldwide, SIA China +12m, and the SIA log(China/AP Other) ratio; all adjusted p-values exceed 0.05). The dates above are therefore retained as exploratory level-trend estimates, not confirmed structural breaks.
 
 ### 16 May 2019 — Huawei Entity List — TECH WAR
 Huawei and many affiliates are placed on the Entity List, restricting access to items subject to U.S. export controls.
@@ -131,7 +135,7 @@ High demand and supply constraints coexist. Semiconductor shortage does not mech
 ### 24 Feb 2021 — Executive Order 14017 — INDUSTRIAL / SUPPLY-CHAIN POLICY
 Semiconductors become an explicit U.S. supply-chain-security priority.
 
-### 2021 — OUR RESULT
+### 2021 — EXPLORATORY BREAK ESTIMATES
 Important candidate changes appear in Japan, China and other smoothed series around 2021.
 
 **Interpretation**
@@ -151,7 +155,7 @@ Major U.S. semiconductor manufacturing and R&D support.
 **Implication**
 A single August 2022 dummy could miss anticipation effects.
 
-### Sep 2022 — OUR RESULT
+### Sep 2022 — EXPLORATORY BREAK ESTIMATES
 Asia Pacific and Worldwide WSTS log-trend breakpoints are estimated around **Sep 2022**.
 
 ### 7 Oct 2022 — Advanced-computing / semiconductor-manufacturing controls — TECH WAR
@@ -164,7 +168,7 @@ BIS: https://www.bis.gov/press-release/commerce-implements-new-export-controls-a
 Bown & Wang (2024) and later empirical export-control studies.
 
 **Critical causal caution**
-Because our Asia Pacific/Worldwide breakpoint is estimated around September 2022, the formal 7 Oct rule cannot simply be declared the cause. Anticipation, prior actions and the semiconductor cycle must be examined.
+The initial log-level BIC scan placed an exploratory breakpoint in WSTS Asia Pacific and Worldwide around September 2022; this is not an inferentially confirmed break. The formal 7 Oct rule therefore cannot simply be declared the cause. Anticipation, prior actions and the semiconductor cycle must be examined.
 
 ---
 
@@ -186,7 +190,7 @@ China activates export licensing for selected critical materials.
 ### 17 Oct 2023 — U.S. updates 2022 controls — TECH WAR
 BIS strengthens advanced-computing and semiconductor-manufacturing restrictions.
 
-### 2023 — OUR RESULT
+### 2023 — EXPLORATORY BREAK ESTIMATES
 - China log trend: **Jul 2023**
 - China share trend: **Nov 2023**
 - AP Other: around **Dec 2023**
@@ -291,7 +295,7 @@ This is a synthesis. Current factual components come from official documents; pe
 
 The chronology does not retroactively determine the breakpoints.
 
-The main comparisons to carry into Phase 3C are:
+The main comparisons originally proposed for Phase 3C were:
 
 1. **Late 2018:** tariff escalation versus semiconductor-cycle deterioration.
 2. **2021:** shortage/COVID normalization versus supply-chain/security policy.

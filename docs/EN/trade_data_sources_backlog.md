@@ -1,5 +1,7 @@
 # Potential external trade-data sources (backlog)
 
+**English** | [Español](../ES/trade_data_sources_backlog_ES.md)
+
 **Status:** Documented for future feasibility review; **not yet ingested, processed, or used in any estimate**.
 **Recorded:** 17 November 2026.
 
@@ -35,4 +37,4 @@ The current empirical analysis continues to use WSTS Historical Billings and SIA
 
 ## Gating decision
 
-No API calls, downloads, extraction scripts, regressions or network analyses are part of the present methodological review. Reassess whether these sources should enter the project **after scripts 17–19** and before locking the Phase 3C design. SEMI and additional providers are not opened by this note.
+No API calls, downloads, extraction scripts, regressions or network analyses are part of the completed Semiconductors II analysis. Any future use of these sources would be a separately scoped extension, with its own data audit and research design. This backlog does not initiate work with SEMI or other providers.

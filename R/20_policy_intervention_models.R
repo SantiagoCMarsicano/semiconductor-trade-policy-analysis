@@ -13,7 +13,7 @@ stage <- Sys.getenv("SEMICON_S20_STAGE", "calibration")
 stopifnot(stage %in% c("calibration", "estimation"))
 input <- "data/processed/quarterly_series_2010_2025.csv"
 output <- "output/tables/phase3/intervention20"
-protocol <- "docs/phase3c_protocol.md"
+protocol <- "docs/EN/phase3c_protocol.md"
 seed <- 20261128
 reps <- 5000L
 alpha <- 0.05

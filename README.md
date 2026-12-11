@@ -1,85 +1,90 @@
+**English** | [Español](README_ES.md)
+
 # Semiconductors II
 
-**Trade War, Technology Policy, and the Global Semiconductor Market**
+**Trade policy, technology rivalry and the global semiconductor market (2010–2025)**
 
-An applied econometric research project exploring how U.S.–China trade and technology rivalry coincides with changes in semiconductor sales, market growth and geographic distribution.
+An applied-econometrics research project examining the evolution of the global semiconductor market, the regional distribution of shipment destinations, and China's relative position within Asia Pacific during the U.S.–China trade and technology rivalry.
 
-Building on Semiconductors I, the project combines data engineering, time-series econometrics and policy research in R.
+The project combines data construction and validation, time-series analysis, institutional policy research, intervention models, and integration and cointegration diagnostics in R. The empirical work is complete; the remaining work is editorial and presentational.
 
 ## Research question
 
-To what extent is U.S.–China trade and technology rivalry associated with changes in the growth and geographic distribution of the global semiconductor market?
+To what extent did the U.S.–China trade and technology rivalry coincide with changes in semiconductor-sales growth and in the geographic distribution of shipment destinations?
+
+The analysis documents historical patterns and statistical associations. It does not identify causal effects of individual trade or industrial policies.
 
 ## Key findings
 
-| Dimension | Result |
-| --- | --- |
-| Global market | Nominal semiconductor sales grew **69.7%** between 2018 and 2025. |
-| Regional distribution | The Americas gained **9.1 percentage points** of global sales between 2021 and 2024. |
-| China's relative position | Its share within China + Asia-Pacific Other rose from 49.0% in 2015 to 56.0% in 2018, before declining to 54.9% in 2024. |
-| Policy-intervention model | From 2018Q3, the estimated annual growth factor of the China/AP Other sales ratio was **10.6% lower** than under the pre-event growth regime (nominal 95% CI: −20.7% to +0.8%; p = 0.067). |
+| Dimension | Main result |
+|---|---|
+| Global market | Nominal worldwide sales rose from USD 468.8 billion in 2018 to USD 795.6 billion in 2025 (+69.7%). |
+| Regional distribution | Asia Pacific's share peaked at approximately 62.5% in 2019, then fell from 61.7% in 2021 to 53.5% in 2024. The Americas gained about 9.1 percentage points over 2021–2024. |
+| China's relative position | China's share within China + Asia Pacific Other rose from 49.0% in 2015 to 56.0% in 2018 and 56.1% in 2021, before easing to 54.9% in 2024. The 2025 first-release figure is 49.8% and has a different revision horizon. |
+| Intervention model | M0 estimates that the annual growth factor of the China / AP Other ratio was 10.6% lower from 2018Q3 onward (nominal 95% CI: −20.7% to +0.8%; HAC(1) p = 0.0667). The null is not rejected at 5%. |
+| Long-run relationship | With 40 quarterly observations, the tests provide insufficient evidence of cointegration, both for the fixed (1, −1) vector and for an estimated Engle–Granger vector (bootstrap p = 0.4265). |
 
-The intervention model suggests that the relative slowdown reflects mainly weaker growth in sales to China rather than faster growth in the rest of Asia-Pacific. Statistical evidence remains inconclusive: the primary test does not reject no change at the 5% level, and significance is sensitive to the inference method.
+WSTS regional sales are assigned by **shipment destination** (customer, distributor or consignee), not by billing address or production location. The category “China” includes mainland China, Hong Kong and Macao. “Asia Pacific Other” covers the remainder of the WSTS Asia Pacific region.
 
-![China and Asia-Pacific Other: model-implied growth and intervention estimates](output/figures/phase3/intervention21/fig04_growth_decomposition.png)
+## Data and methods
 
-*Model-implied growth rates and nominal confidence intervals. Historical associations, not causal effects.*
-
-## Data and tools
-
-| Source | Coverage |
-| --- | --- |
-| [WSTS](https://www.wsts.org/) | Global and regional semiconductor sales, 2010–2025 |
-| [SIA](https://www.semiconductors.org/data-resources/market-data/) | China and Asia-Pacific Other, 2015–2025; consistent revision horizon through 2024 |
-| Official policy documents | Trade and technology policy chronology, primarily 2014–2026 |
+| Source | Coverage and role |
+|---|---|
+| [WSTS](https://www.wsts.org/) | Worldwide and regional semiconductor sales, 2010–2025. |
+| [SIA](https://www.semiconductors.org/data-resources/market-data/) | China and Asia Pacific Other series, 2015–2025; the main quarterly sample through 2024 uses a consistent 12-month revision horizon. |
+| Official policy documents | Sourced chronology of trade, technology and industrial-policy measures, primarily 2014–2026. |
 
 **Tools:** R, `ggplot2`, `strucchange`, `tseries`, `sandwich`, Git and GitHub.
 
-The sales series are expressed in current USD. Regions refer to shipment destinations, not production locations. The Americas region is not a U.S.-only series. The primary SIA sample excludes 2025 because its revision horizon differs.
+**Empirical workflow:** data construction and audit; descriptive and seasonal diagnostics; structural-break reassessment; policy chronology; intervention analysis; unit-root and integration diagnostics; and a bootstrap Engle–Granger residual test.
 
-## Research roadmap
+## Research stages
 
-| Phase | Scope | Status |
-| --- | --- | --- |
-| 1 — Data construction | Data extraction, harmonisation and validation | Complete |
+| Stage | Scope | Status |
+|---|---|---|
+| 1 — Data construction | Extraction, harmonisation and validation | Complete |
 | 2 — Exploratory analysis | Market growth, regional shares, seasonality and time-series diagnostics | Complete |
-| 3A — Structural breaks | Bai–Perron analysis, Monte Carlo reassessment and bootstrap inference | Complete |
-| 3B — Policy chronology | Sourced timeline of trade, industrial and technology policies | Complete |
-| 3C — Intervention analysis | Seasonal regression models, power calibration, growth decomposition and sensitivity analysis | Analysis complete |
-| 4 — Long-run dynamics | Focused assessment of integration and cointegration; error-correction modelling only if justified | Planned |
-| 5 — Robustness and synthesis | Targeted robustness checks, competing explanations and final conclusions | Planned |
+| 3A — Structural breaks | Breakpoint analysis, Monte Carlo reassessment and bootstrap inference | Complete; the quarterly reassessment did not corroborate the initial late-2018 growth-break findings. |
+| 3B — Policy chronology | Documented chronology of trade, industrial and technology policies | Complete |
+| 3C — Intervention analysis | Power calibration, intervention models, growth decomposition and sensitivity analysis | Complete; evidence is inconclusive and does not support causal attribution. |
+| 4 — Integration and cointegration | Integration diagnostics, fixed-vector test and Engle–Granger test | Complete; insufficient evidence of cointegration. |
+| 5 — Synthesis | Integrated findings, limitations and conclusions | Complete |
 
-The quarterly reassessment in Phase 3A did not corroborate the original late-2018 trend-break findings. Phase 3C uses a documented policy date in a retrospective design, not an independent confirmation of those findings.
+## Research documentation
 
-## Research outputs
+- [Research design](docs/EN/research_design.md)
+- [Phase 3B policy timeline](docs/EN/phase3b_timeline_guide.md) and [source registry](data/manual/phase3b_source_registry.csv)
+- [Phase 3C economic framework](docs/EN/phase3c_economic_framework.md)
+- [Phase 3C protocol](docs/EN/phase3c_protocol.md) and [results](docs/EN/phase3c_results.md)
+- [Phase 4–5 synthesis](docs/EN/phase5_synthesis.md)
+- [External trade-data sources backlog](docs/EN/trade_data_sources_backlog.md)
+- [Preliminary report — Phases 1–2 (English)](docs/EN/Semiconductors_II_Preliminary_Report_Phases_1_and_2.pdf) · [Spanish version](docs/ES/Semiconductores_II_Informe_Preliminar_Fases_1_y_2.pdf)
 
-- [Research design](docs/research_design.md)
-- [Preliminary report — Phases 1 & 2 (English)](docs/Semiconductors_II_Preliminary_Report_Phases_1_and_2.pdf)
-- [Preliminary report — Phases 1 & 2 (Spanish)](docs/Semiconductors_II_Informe_Preliminar_Fases_1_y_2.pdf)
-- [Policy chronology](docs/phase3b_timeline_guide.md) and [source registry](data/manual/phase3b_source_registry.csv)
-- [Phase 3C economic framework](docs/phase3c_economic_framework.md), [protocol](docs/phase3c_protocol.md) and [results](docs/phase3c_results.md)
-- [Phase 3C tables](output/tables/phase3/intervention20/) and [figures](output/figures/phase3/intervention21/)
-
-## Repository and reproducibility
+## Code and reproducibility
 
 ```text
-R/                  Data processing, econometric models and visualisations
-data/processed/     Analysis-ready market series
-data/manual/        Policy-event registry and supporting inputs
-docs/               Research design, protocols and reports
-output/tables/      Validation, diagnostics and model results
-output/figures/     Exploratory and research figures
+R/                  Data-processing, econometric and visualisation scripts
+data/processed/    Harmonised market series used in the analysis
+ data/manual/       Policy-event registry and source metadata
+ docs/              Research design, chronology, protocols and reports
+ output/tables/     Validation, diagnostics and model results
+ output/figures/    Exploratory and research figures
 ```
 
-Run scripts from the repository root. The [intervention script](R/20_policy_intervention_models.R) separates calibration and estimation; its approval procedure is documented in the Phase 3C protocol. The [visualisation script](R/21_policy_intervention_visualizations.R) reads the resulting tables without re-estimating models.
+Final-stage scripts:
 
-Seeds and session metadata are retained for the recorded runs. Full end-to-end reproduction from a clean checkout remains to be verified; the detailed methodological documents record the remaining gaps.
+- `R/20_policy_intervention_models.R` — Phase 3C calibration and estimation.
+- `R/21_policy_intervention_visualizations.R` — Phase 3C figures; reads saved tables and does not re-estimate models.
+- `R/22_integration_diagnostics.R` — Phase 4 integration diagnostics.
+- `R/23_engle_granger_cointegration.R` — bootstrap Engle–Granger residual test.
+
+Run scripts from the repository root. Recorded tables, figures and session metadata are retained under `output/`. Full end-to-end reproduction from a clean clone has not been independently verified; the methodological documents describe the recorded workflow and its limitations.
 
 ## Limitations
 
-The project uses nominal aggregate sales, a short quarterly sample and a retrospective intervention design. Asia-Pacific Other is not an untreated control group. The results therefore describe historical associations and do not identify causal policy effects.
+The analysis uses nominal aggregate sales, a short quarterly sample and a retrospective intervention design. Asia Pacific Other is not an untreated control group. Regional sales describe shipment destinations, not production or final consumption. The integration tests have limited power with 40 observations. Results are historical associations, not identified causal policy effects.
 
 ---
 
 **Author:** Santiago Castillo Marsicano  
-**Status:** December 2026 — Phase 3 analysis complete; documentation and next-stage work in progress.
+**Status:** December 2026 — empirical analysis and synthesis complete; bilingual text documentation in final review; bilingual figures and portfolio presentation remain in progress.

@@ -1,5 +1,7 @@
 # Documentary source archive
 
+**English** | [Español](README_ES.md)
+
 This directory contains the local documentary evidence base used during research.
 
 Structure:
