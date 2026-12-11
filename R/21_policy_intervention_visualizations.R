@@ -13,14 +13,20 @@
 #
 # Historical associations, NOT causal effects.
 
-run_script21 <- function() {
+run_script21 <- function(language = c("en", "es")) {
+
+  language <- match.arg(language)
 
   # ==========================================================
   # 1. CONFIGURATION
   # ==========================================================
 
   input_dir <- "output/tables/phase3/intervention20"
-  output_dir <- "output/figures/phase3/intervention21"
+  output_dir <- if (language == "es") {
+    "output/figures/informe_es/phase3/intervention21"
+  } else {
+    "output/figures/phase3/intervention21"
+  }
 
   fig_dpi <- 300
 
@@ -53,9 +59,123 @@ run_script21 <- function() {
 
   event_time <- 2018.5
 
+  # Localize presentation only; source keys and saved statistics remain unchanged.
+  dictionary <- c(
+    "Source: WSTS and SIA series harmonised in this project (script 20 outputs)." = "Fuente: series WSTS y SIA armonizadas en el proyecto (salidas del script 20).",
+    "Historical associations, not causal effects." = "Asociaciones históricas, no efectos causales.",
+    "First Section 301 tariffs\n(6 July 2018)" = "Primeros aranceles de la Sección 301\n(6 de julio de 2018)",
+    "Global semiconductor market" = "Mercado mundial de semiconductores",
+    "Annual worldwide sales, current USD billions" = "Ventas mundiales anuales, en miles de millones de USD corrientes",
+    "Nominal values (WSTS); no adjustment for prices or product mix. The dashed line marks the event year." = "Valores nominales (WSTS), sin ajuste por precios ni composición de productos. La línea discontinua señala el año del evento.",
+    "Regional reconfiguration of semiconductor sales" = "Redistribución regional de las ventas de semiconductores",
+    "Shaded window 2021-2024: America %+.1f pp, Asia Pacific %+.1f pp of world sales" = "Período sombreado 2021-2024: Américas %+.1f pp, Asia Pacific %+.1f pp de las ventas mundiales",
+    "Share of worldwide sales" = "Participación en las ventas mundiales",
+    "WSTS regions are shipment destinations, not production locations." = "Las regiones de WSTS corresponden a destinos de envío, no a lugares de producción.",
+    "America is the WSTS Americas region, not U.S. domestic sales." = "Américas es la región de WSTS, no las ventas internas de Estados Unidos.",
+    "Relative expansion" = "Expansión relativa",
+    "Stabilisation" = "Estabilización",
+    "Relative weakening" = "Debilitamiento relativo",
+    "First Section 301 tariffs\n(6 July 2018; event quarter 2018Q3)" = "Primeros aranceles de la Sección 301\n(6 de julio de 2018; trimestre 2018Q3)",
+    "China's relative market position" = "Posición relativa de China",
+    "China's share of annual sales within China + Asia Pacific Other" = "Participación anual de China dentro de China + Asia Pacific Other",
+    "China's share" = "Participación de China",
+    "Annual totals. Shaded phases are descriptive readings, not tested structural breaks." = "Totales anuales. Las etapas sombreadas son descriptivas, no quiebres estructurales confirmados.",
+    "The hollow 2025 point is a first release with a different revision horizon." = "El punto hueco de 2025 corresponde a una primera publicación, con otro horizonte de revisión.",
+    "Before 2018Q3" = "Antes de 2018Q3",
+    "From 2018Q3" = "Desde 2018Q3",
+    "A. Model-implied annual growth" = "A. Crecimiento anual implícito en el modelo",
+    "all three intervals include zero" = "los tres intervalos incluyen el cero",
+    "see the results report for intervals that exclude zero" = "véase el informe de resultados para los intervalos que excluyen el cero",
+    "B. Change in annual growth factor (nominal 95% CI)" = "B. Cambio del factor anual (IC nominal del 95%)",
+    "Where does the relative slowdown come from?" = "¿De dónde proviene la desaceleración relativa?",
+    "Annual growth of sales shipped to China, to Asia Pacific Other (AP Other), and of their ratio" = "Crecimiento anual de las ventas destinadas a China y AP Other, y de su cociente",
+    "Panel A: arithmetic on the stored coefficients of M0 and of the two component regressions, seasons equally weighted." = "Panel A: cálculos con los coeficientes guardados de M0 y sus dos componentes, con igual peso estacional.",
+    "Panel B: nominal HAC(1) intervals; %s." = "Panel B: intervalos nominales HAC(1); %s.",
+    "The decomposition is interpretive, not an additional family of confirmatory tests." = "La descomposición es interpretativa, no un conjunto adicional de pruebas confirmatorias.",
+    "M0, HAC(1) - primary" = "M0, HAC(1) - principal",
+    "M0, classical errors" = "M0, errores clásicos",
+    "M0, HC3 errors" = "M0, errores HC3",
+    "M0, HAC(4) errors" = "M0, errores HAC(4)",
+    "M0 from 2018Q4" = "M0 desde 2018Q4",
+    "M0 with COVID indicator" = "M0 con indicador COVID",
+    "M0 extended to 2025 (mixed vintage)" = "M0 extendido a 2025 (distinta revisión)",
+    "Exploratory: 2022Q4, descriptive interval" = "Exploratorio: 2022Q4, intervalo descriptivo",
+    "M1, classical errors" = "M1, errores clásicos",
+    "M1, HC3 errors" = "M1, errores HC3",
+    "M1, HAC(4) errors" = "M1, errores HAC(4)",
+    "A. M0: change in annual growth of the ratio (%)" = "A. M0: cambio del factor de crecimiento anual (%)",
+    "B. M1: total permanent level shift of the ratio (%)" = "B. M1: desplazamiento permanente total del cociente (%)",
+    "Primary" = "Principal",
+    "Sensitivity" = "Sensibilidad",
+    "Secondary" = "Secundario",
+    "Exploratory" = "Exploratorio",
+    "nominal, no test" = "nominal, sin prueba",
+    "Intervention estimates and robustness" = "Estimaciones de intervención y robustez",
+    "Point estimate and nominal 95% interval; p-values are nominal" = "Estimación puntual e intervalo nominal del 95%; p-valores nominales",
+    "Order follows the protocol, not the p-values. Panels use different units and scales." = "El orden sigue el protocolo, no los p-valores. Los paneles representan magnitudes distintas y usan escalas propias.",
+    "HAC(4) gives a smaller SE here; its finite-sample size was not calibrated." = "HAC(4) produce aquí un error estándar menor; no se calibró su tamaño en muestras pequeñas.",
+    "The 2022Q4 row is exploratory: its interval is descriptive and nominal, and no test is reported." = "La fila de 2022Q4 es exploratoria: el intervalo es descriptivo y nominal; no se informa una prueba.",
+    "%s (event date)\n|t| = %.2f" = "%s (evento)\n|t| = %.2f",
+    "Largest |t| (uncalibrated): %s\n|t| = %.2f" = "Mayor |t| (sin calibrar): %s\n|t| = %.2f",
+    "Sensitivity to the intervention date (exploratory)" = "Sensibilidad a la fecha de intervención (exploratoria)",
+    "Signed HAC(1) t of the M0 step coefficient; %d of %d dates have negative coefficients" = "Estadístico t con signo (HAC(1), M0); %d de %d fechas tienen coeficientes negativos",
+    "First quarter treated as post-event" = "Primer trimestre del período posterior al evento",
+    "t statistic" = "Estadístico t",
+    "Descriptive break-date scan, not a placebo test. The distribution of the largest |t| over" = "Búsqueda descriptiva de fechas de quiebre, no prueba placebo. No se calibró la distribución",
+    "candidate dates was not calibrated, so no critical value is shown and the maximum has no" = "del mayor |t| entre fechas candidatas; por ello no se muestra un valor crítico ni se atribuye",
+    "statistical interpretation. Candidate splits overlap and are not independent." = "al máximo una interpretación inferencial. Los cortes se superponen y no son independientes.",
+    "Observed" = "Observada",
+    "M0 fitted (D = 1)" = "M0 ajustada (D = 1)",
+    "Pre-event seasonal extrapolation" = "Extrapolación estacional previa",
+    "M0 reference (D = 0)" = "Referencia M0 (D = 0)",
+    "Zero relative growth" = "Crecimiento relativo nulo",
+    "Illustrative market-share trajectories" = "Trayectorias ilustrativas de participación",
+    "China's quarterly share within China + Asia Pacific Other, anchored at 2018Q2" = "Participación trimestral de China dentro de China + Asia Pacific Other, desde 2018Q2",
+    "Point-estimate illustrations; no uncertainty bands are shown. None is a causal counterfactual." = "Ilustraciones basadas en estimaciones puntuales, sin bandas de incertidumbre. Ninguna es un contrafactual causal.",
+    "The M0 fitted path ends at the observed share by construction: because D is a regressor," = "La trayectoria ajustada de M0 termina en la participación observada por construcción: como D es un regresor,",
+    "OLS residuals sum to zero over the 26 post-event quarters, so cumulated fitted and observed" = "los residuos de MCO suman cero en los 26 trimestres posteriores; las variaciones acumuladas ajustadas",
+    "changes coincide at 2024Q4. This is an algebraic property, not evidence of fit." = "y observadas coinciden en 2024Q4. Es una propiedad algebraica, no evidencia de capacidad predictiva.",
+    "Projecting growth estimated on 13 pre-event quarters over 26 quarters has limited economic plausibility" = "Prolongar durante 26 trimestres el crecimiento estimado con 13 cambios previos tiene plausibilidad económica limitada",
+    "as a forecast; the logistic transformation only keeps shares between 0% and 100%." = "como pronóstico; la transformación logística solo mantiene las participaciones entre 0% y 100%.",
+    "Illustrative market shares at 2024Q4" = "Participaciones ilustrativas en 2024Q4",
+    "China's share within China + Asia Pacific Other" = "Participación de China dentro de China + Asia Pacific Other",
+    "M0 fitted: %.2f%%, equal to the observed share by OLS construction (see Figure 7a);" = "M0 ajustada: %.2f%%, igual a la observada por construcción de MCO (figura 7a);",
+    "fitted minus M0 reference: %+.2f pp." = "ajustada menos referencia M0: %+.2f pp.",
+    "Point estimates only; not identified causal counterfactuals." = "Solo estimaciones puntuales; no son contrafactuales causales identificados."
+  )
+  tr <- function(x) {
+    if (language == "en") return(x)
+    hit <- match(x, names(dictionary))
+    ok <- !is.na(hit)
+    x[ok] <- unname(dictionary[hit[ok]])
+    x
+  }
+  tr_names <- function(x) {
+    names(x) <- tr(names(x))
+    x
+  }
+  region_labels <- function(x) {
+    if (language == "en") return(x)
+    labels <- c(America = "Américas", "Asia Pacific" = "Asia Pacific",
+                Europe = "Europa", Japan = "Japón")
+    unname(labels[x])
+  }
+  number_text <- function(x) {
+    if (language == "en") return(as.character(x))
+    format(x, trim = TRUE, scientific = FALSE, decimal.mark = ",")
+  }
+  # Localize formatted decimals, without changing numeric inputs.
+  sprintf <- function(fmt, ...) {
+    value <- base::sprintf(fmt, ...)
+    if (language == "es") {
+      value <- gsub("(?<=[0-9])\\.(?=[0-9])", ",", value, perl = TRUE)
+    }
+    value
+  }
+
   source_note <- paste(
-    "Source: WSTS and SIA series harmonised in this project (script 20 outputs).",
-    "Historical associations, not causal effects."
+    tr("Source: WSTS and SIA series harmonised in this project (script 20 outputs)."),
+    tr("Historical associations, not causal effects.")
   )
 
   make_caption <- function(extra = NULL) {
@@ -63,7 +183,7 @@ run_script21 <- function() {
           collapse = "\n")
   }
 
-  pct_axis <- function(x) paste0(x, "%")
+  pct_axis <- function(x) paste0(number_text(x), "%")
 
   theme_report <- function() {
     ggplot2::theme_minimal(base_size = 11) +
@@ -175,7 +295,7 @@ run_script21 <- function() {
       "text",
       x = 2017.8,
       y = max(w$sales_usd_billions) * 0.95,
-      label = "First Section 301 tariffs\n(6 July 2018)",
+      label = tr("First Section 301 tariffs\n(6 July 2018)"),
       hjust = 1,
       size = 3.2,
       colour = clr("china")
@@ -188,16 +308,16 @@ run_script21 <- function() {
     ) +
     ggplot2::scale_x_continuous(breaks = w$year) +
     ggplot2::scale_y_continuous(
-      labels = function(x) paste0("$", x, "B"),
+      labels = function(x) if (language == "es") number_text(x) else paste0("$", x, "B"),
       expand = ggplot2::expansion(mult = c(0, 0.08))
     ) +
     ggplot2::labs(
-      title = "Global semiconductor market",
-      subtitle = "Annual worldwide sales, current USD billions",
+      title = tr("Global semiconductor market"),
+      subtitle = tr("Annual worldwide sales, current USD billions"),
       x = NULL,
       y = NULL,
       caption = make_caption(
-        "Nominal values (WSTS); no adjustment for prices or product mix. The dashed line marks the event year."
+        tr("Nominal values (WSTS); no adjustment for prices or product mix. The dashed line marks the event year.")
       )
     ) +
     theme_report() +
@@ -254,24 +374,25 @@ run_script21 <- function() {
     ) +
     ggplot2::geom_line(linewidth = 1) +
     ggplot2::geom_point(size = 1.6) +
-    ggplot2::scale_colour_manual(values = region_colours, name = NULL) +
+    ggplot2::scale_colour_manual(values = region_colours, name = NULL,
+                                 labels = region_labels) +
     ggplot2::scale_x_continuous(breaks = sort(unique(r$year))) +
     ggplot2::scale_y_continuous(
       labels = pct_axis,
       limits = c(0, NA)
     ) +
     ggplot2::labs(
-      title = "Regional reconfiguration of semiconductor sales",
+      title = tr("Regional reconfiguration of semiconductor sales"),
       subtitle = sprintf(
-        "Shaded window 2021-2024: America %+.1f pp, Asia Pacific %+.1f pp of world sales",
+        tr("Shaded window 2021-2024: America %+.1f pp, Asia Pacific %+.1f pp of world sales"),
         share_change("America"),
         share_change("Asia Pacific")
       ),
       x = NULL,
-      y = "Share of worldwide sales",
+      y = tr("Share of worldwide sales"),
       caption = make_caption(paste(
-        "WSTS regions are shipment destinations, not production locations.",
-        "America is the WSTS Americas region, not U.S. domestic sales."
+        tr("WSTS regions are shipment destinations, not production locations."),
+        tr("America is the WSTS Americas region, not U.S. domestic sales.")
       ))
     ) +
     theme_report() +
@@ -302,18 +423,18 @@ run_script21 <- function() {
     xmin = c(2015, 2018, 2021),
     xmax = c(2018, 2021, 2024),
     label = c(
-      "Relative expansion",
-      "Stabilisation",
-      "Relative weakening"
+      tr("Relative expansion"),
+      tr("Stabilisation"),
+      tr("Relative weakening")
     ),
     stringsAsFactors = FALSE
   )
 
-  phase_colours <- c(
+  phase_colours <- tr_names(c(
     "Relative expansion" = clr("ap"),
     "Stabilisation" = clr("grey"),
     "Relative weakening" = clr("china")
-  )
+  ))
 
   cn_labels <- cn[cn$year %in% c(2015, 2018, 2021, 2024, max(cn$year)), ]
   # Keep labels off the event line (2018) and the dotted 2025 bridge.
@@ -346,7 +467,7 @@ run_script21 <- function() {
       "text",
       x = 2018.1,
       y = 45.6,
-      label = "First Section 301 tariffs\n(6 July 2018; event quarter 2018Q3)",
+      label = tr("First Section 301 tariffs\n(6 July 2018; event quarter 2018Q3)"),
       hjust = 0,
       size = 3,
       colour = clr("dark")
@@ -394,13 +515,13 @@ run_script21 <- function() {
     ) +
     ggplot2::coord_cartesian(ylim = c(45, 60)) +
     ggplot2::labs(
-      title = "China's relative market position",
-      subtitle = "China's share of annual sales within China + Asia Pacific Other",
+      title = tr("China's relative market position"),
+      subtitle = tr("China's share of annual sales within China + Asia Pacific Other"),
       x = NULL,
-      y = "China's share",
+      y = tr("China's share"),
       caption = make_caption(paste(
-        "Annual totals. Shaded phases are descriptive readings, not tested structural breaks.",
-        "The hollow 2025 point is a first release with a different revision horizon."
+        tr("Annual totals. Shaded phases are descriptive readings, not tested structural breaks."),
+        tr("The hollow 2025 point is a first release with a different revision horizon.")
       ))
     ) +
     theme_report()
@@ -461,7 +582,7 @@ run_script21 <- function() {
 
       data.frame(
         series = series_def$series[i],
-        period = c("Before 2018Q3", "From 2018Q3"),
+        period = c(tr("Before 2018Q3"), tr("From 2018Q3")),
         value = unname(c(g["pre"], g["post"])),
         stringsAsFactors = FALSE
       )
@@ -471,10 +592,10 @@ run_script21 <- function() {
   panel_a$series <- factor(panel_a$series, levels = series_def$series)
   panel_a$period <- factor(
     panel_a$period,
-    levels = c("Before 2018Q3", "From 2018Q3")
+    levels = c(tr("Before 2018Q3"), tr("From 2018Q3"))
   )
   panel_a$vj <- ifelse(panel_a$value >= 0, -0.4, 1.3)
-  panel_a$panel <- "A. Model-implied annual growth"
+  panel_a$panel <- tr("A. Model-implied annual growth")
 
   dec <- read_table(
     "06_growth_decomposition.csv",
@@ -523,15 +644,15 @@ run_script21 <- function() {
 
   panel_b$series <- factor(panel_b$series, levels = series_def$series)
   zero_note <- if (all(panel_b$lo < 0 & panel_b$hi > 0)) {
-    "all three intervals include zero"
+    tr("all three intervals include zero")
   } else {
-    "see the results report for intervals that exclude zero"
+    tr("see the results report for intervals that exclude zero")
   }
-  panel_b$panel <- "B. Change in annual growth factor (nominal 95% CI)"
+  panel_b$panel <- tr("B. Change in annual growth factor (nominal 95% CI)")
 
   panel_levels <- c(
-    "A. Model-implied annual growth",
-    "B. Change in annual growth factor (nominal 95% CI)"
+    tr("A. Model-implied annual growth"),
+    tr("B. Change in annual growth factor (nominal 95% CI)")
   )
 
   panel_a$panel <- factor(panel_a$panel, levels = panel_levels)
@@ -561,23 +682,23 @@ run_script21 <- function() {
       colour = clr("dark")
     ) +
     ggplot2::scale_fill_manual(
-      values = c(
+      values = tr_names(c(
         "Before 2018Q3" = clr("pre"),
         "From 2018Q3" = clr("post")
-      ),
+      )),
       name = NULL
     ) +
     ggplot2::scale_y_continuous(labels = pct_axis) +
     ggplot2::facet_wrap(~panel, scales = "free_y") +
     ggplot2::labs(
-      title = "Where does the relative slowdown come from?",
-      subtitle = "Annual growth of sales shipped to China, to Asia Pacific Other (AP Other), and of their ratio",
+      title = tr("Where does the relative slowdown come from?"),
+      subtitle = tr("Annual growth of sales shipped to China, to Asia Pacific Other (AP Other), and of their ratio"),
       x = NULL,
       y = NULL,
       caption = make_caption(paste(
-        "Panel A: arithmetic on the stored coefficients of M0 and of the two component regressions, seasons equally weighted.",
-        sprintf("Panel B: nominal HAC(1) intervals; %s.", zero_note),
-        "The decomposition is interpretive, not an additional family of confirmatory tests."
+        tr("Panel A: arithmetic on the stored coefficients of M0 and of the two component regressions, seasons equally weighted."),
+        sprintf(tr("Panel B: nominal HAC(1) intervals; %s."), zero_note),
+        tr("The decomposition is interpretive, not an additional family of confirmatory tests.")
       ))
     ) +
     theme_report() +
@@ -614,21 +735,21 @@ run_script21 <- function() {
       "HAC1", "classical", "HC3", "HAC4"
     ),
     label = c(
-      "M0, HAC(1) - primary", "M0, classical errors",
-      "M0, HC3 errors", "M0, HAC(4) errors",
-      "M0 from 2018Q4", "M0 with COVID indicator",
-      "M0 extended to 2025 (mixed vintage)",
-      "Exploratory: 2022Q4, descriptive interval",
-      "M1, HAC(1)", "M1, classical errors",
-      "M1, HC3 errors", "M1, HAC(4) errors"
+      tr("M0, HAC(1) - primary"), tr("M0, classical errors"),
+      tr("M0, HC3 errors"), tr("M0, HAC(4) errors"),
+      tr("M0 from 2018Q4"), tr("M0 with COVID indicator"),
+      tr("M0 extended to 2025 (mixed vintage)"),
+      tr("Exploratory: 2022Q4, descriptive interval"),
+      "M1, HAC(1)", tr("M1, classical errors"),
+      tr("M1, HC3 errors"), tr("M1, HAC(4) errors")
     ),
     panel = c(
-      rep("A. M0: change in annual growth of the ratio (%)", 8),
-      rep("B. M1: total permanent level shift of the ratio (%)", 4)
+      rep(tr("A. M0: change in annual growth of the ratio (%)"), 8),
+      rep(tr("B. M1: total permanent level shift of the ratio (%)"), 4)
     ),
     kind = c(
-      "Primary", rep("Sensitivity", 6), "Exploratory",
-      rep("Secondary", 4)
+      tr("Primary"), rep(tr("Sensitivity"), 6), tr("Exploratory"),
+      rep(tr("Secondary"), 4)
     ),
     stringsAsFactors = FALSE
   )
@@ -655,7 +776,7 @@ run_script21 <- function() {
       d <- pick(spec$model[i], spec$inference[i])
 
       p_text <- if (is.na(d$p_value)) {
-        "nominal, no test"
+        tr("nominal, no test")
       } else {
         sprintf("p = %.3f", d$p_value)
       }
@@ -673,7 +794,7 @@ run_script21 <- function() {
   )
 
   plot5$panel <- factor(plot5$panel, levels = unique(spec$panel))
-  kind_levels <- c("Primary", "Sensitivity", "Secondary", "Exploratory")
+  kind_levels <- c(tr("Primary"), tr("Sensitivity"), tr("Secondary"), tr("Exploratory"))
   plot5$kind <- factor(plot5$kind, levels = kind_levels)
   plot5$label <- factor(plot5$label, levels = rev(plot5$label))
 
@@ -690,22 +811,22 @@ run_script21 <- function() {
       ggplot2::aes(xmin = lo, xmax = hi, linetype = kind)
     ) +
     ggplot2::scale_colour_manual(
-      values = c(
+      values = tr_names(c(
         "Primary" = clr("dark"),
         "Sensitivity" = clr("ap"),
         "Secondary" = clr("europe"),
         "Exploratory" = clr("grey")
-      ),
+      )),
       breaks = kind_levels,
       name = NULL
     ) +
     ggplot2::scale_linetype_manual(
-      values = c(
+      values = tr_names(c(
         "Primary" = "solid",
         "Sensitivity" = "solid",
         "Secondary" = "solid",
         "Exploratory" = "dashed"
-      ),
+      )),
       breaks = kind_levels,
       name = NULL
     ) +
@@ -713,14 +834,14 @@ run_script21 <- function() {
     # Panels measure different estimands, so each keeps its own x scale.
     ggplot2::facet_wrap(~panel, ncol = 1, scales = "free") +
     ggplot2::labs(
-      title = "Intervention estimates and robustness",
-      subtitle = "Point estimate and nominal 95% interval; p-values are nominal",
+      title = tr("Intervention estimates and robustness"),
+      subtitle = tr("Point estimate and nominal 95% interval; p-values are nominal"),
       x = NULL,
       y = NULL,
       caption = make_caption(paste(
-        "Order follows the protocol, not the p-values. Panels use different units and scales.",
-        "HAC(4) gives a smaller SE here; its finite-sample size was not calibrated.",
-        "The 2022Q4 row is exploratory: its interval is descriptive and nominal, and no test is reported."
+        tr("Order follows the protocol, not the p-values. Panels use different units and scales."),
+        tr("HAC(4) gives a smaller SE here; its finite-sample size was not calibrated."),
+        tr("The 2022Q4 row is exploratory: its interval is descriptive and nominal, and no test is reported.")
       ))
     ) +
     theme_report()
@@ -770,7 +891,7 @@ run_script21 <- function() {
     ) +
     ggplot2::geom_text(
       data = event,
-      ggplot2::aes(label = sprintf("%s (event date)\n|t| = %.2f",
+      ggplot2::aes(label = sprintf(tr("%s (event date)\n|t| = %.2f"),
                                    quarter, abs_t)),
       colour = clr("china"),
       hjust = 1,
@@ -780,7 +901,7 @@ run_script21 <- function() {
     ) +
     ggplot2::geom_text(
       data = peak,
-      ggplot2::aes(label = sprintf("Largest |t| (uncalibrated): %s\n|t| = %.2f",
+      ggplot2::aes(label = sprintf(tr("Largest |t| (uncalibrated): %s\n|t| = %.2f"),
                                    quarter, abs_t)),
       colour = clr("ap"),
       hjust = 0,
@@ -792,17 +913,17 @@ run_script21 <- function() {
       expand = ggplot2::expansion(mult = c(0.15, 0.15))
     ) +
     ggplot2::labs(
-      title = "Sensitivity to the intervention date (exploratory)",
+      title = tr("Sensitivity to the intervention date (exploratory)"),
       subtitle = sprintf(
-        "Signed HAC(1) t of the M0 step coefficient; %d of %d dates have negative coefficients",
+        tr("Signed HAC(1) t of the M0 step coefficient; %d of %d dates have negative coefficients"),
         n_negative, nrow(scan)
       ),
-      x = "First quarter treated as post-event",
-      y = "t statistic",
+      x = tr("First quarter treated as post-event"),
+      y = tr("t statistic"),
       caption = make_caption(paste(
-        "Descriptive break-date scan, not a placebo test. The distribution of the largest |t| over",
-        "candidate dates was not calibrated, so no critical value is shown and the maximum has no",
-        "statistical interpretation. Candidate splits overlap and are not independent."
+        tr("Descriptive break-date scan, not a placebo test. The distribution of the largest |t| over"),
+        tr("candidate dates was not calibrated, so no critical value is shown and the maximum has no"),
+        tr("statistical interpretation. Candidate splits overlap and are not independent.")
       ))
     ) +
     theme_report() +
@@ -819,28 +940,28 @@ run_script21 <- function() {
   # Script 20 writes five explicitly named series in percentage units.
   # Do not merge the M0 fitted trajectory with its D = 0 reference.
   path_labels <- c(
-    observed_share_pct = "Observed",
-    m0_fitted_share_pct = "M0 fitted (D = 1)",
-    pre_only_share_pct = "Pre-event seasonal extrapolation",
-    m0_reference_share_pct = "M0 reference (D = 0)",
-    zero_growth_share_pct = "Zero relative growth"
+    observed_share_pct = tr("Observed"),
+    m0_fitted_share_pct = tr("M0 fitted (D = 1)"),
+    pre_only_share_pct = tr("Pre-event seasonal extrapolation"),
+    m0_reference_share_pct = tr("M0 reference (D = 0)"),
+    zero_growth_share_pct = tr("Zero relative growth")
   )
 
-  scenario_colours <- c(
+  scenario_colours <- tr_names(c(
     "Observed" = clr("dark"),
     "M0 fitted (D = 1)" = clr("america"),
     "Pre-event seasonal extrapolation" = clr("china"),
     "M0 reference (D = 0)" = clr("ap"),
     "Zero relative growth" = clr("grey")
-  )
+  ))
 
-  scenario_lines <- c(
+  scenario_lines <- tr_names(c(
     "Observed" = "solid",
     "M0 fitted (D = 1)" = "dotdash",
     "Pre-event seasonal extrapolation" = "dashed",
     "M0 reference (D = 0)" = "longdash",
     "Zero relative growth" = "dotted"
-  )
+  ))
 
   paths_raw <- read_table(
     "10_illustrative_share_paths.csv",
@@ -914,20 +1035,20 @@ run_script21 <- function() {
     ggplot2::scale_x_continuous(breaks = 2018:2024) +
     ggplot2::scale_y_continuous(labels = pct_axis) +
     ggplot2::labs(
-      title = "Illustrative market-share trajectories",
-      subtitle = "China's quarterly share within China + Asia Pacific Other, anchored at 2018Q2",
+      title = tr("Illustrative market-share trajectories"),
+      subtitle = tr("China's quarterly share within China + Asia Pacific Other, anchored at 2018Q2"),
       x = NULL,
-      y = "China's share",
+      y = tr("China's share"),
       caption = make_caption(c(
         paste(
-          "Point-estimate illustrations; no uncertainty bands are shown. None is a causal counterfactual.",
-          "The M0 fitted path ends at the observed share by construction: because D is a regressor,",
-          "OLS residuals sum to zero over the 26 post-event quarters, so cumulated fitted and observed",
-          "changes coincide at 2024Q4. This is an algebraic property, not evidence of fit."
+          tr("Point-estimate illustrations; no uncertainty bands are shown. None is a causal counterfactual."),
+          tr("The M0 fitted path ends at the observed share by construction: because D is a regressor,"),
+          tr("OLS residuals sum to zero over the 26 post-event quarters, so cumulated fitted and observed"),
+          tr("changes coincide at 2024Q4. This is an algebraic property, not evidence of fit.")
         ),
         paste(
-          "Projecting growth estimated on 13 pre-event quarters over 26 quarters has limited economic plausibility",
-          "as a forecast; the logistic transformation only keeps shares between 0% and 100%."
+          tr("Projecting growth estimated on 13 pre-event quarters over 26 quarters has limited economic plausibility"),
+          tr("as a forecast; the logistic transformation only keeps shares between 0% and 100%.")
         )
       ))
     ) +
@@ -971,15 +1092,15 @@ run_script21 <- function() {
     ) +
     ggplot2::coord_flip() +
     ggplot2::labs(
-      title = "Illustrative market shares at 2024Q4",
-      subtitle = "China's share within China + Asia Pacific Other",
+      title = tr("Illustrative market shares at 2024Q4"),
+      subtitle = tr("China's share within China + Asia Pacific Other"),
       x = NULL, y = NULL,
       caption = make_caption(c(
         sprintf(paste(
-          "M0 fitted: %.2f%%, equal to the observed share by OLS construction (see Figure 7a);",
-          "fitted minus M0 reference: %+.2f pp."),
+          tr("M0 fitted: %.2f%%, equal to the observed share by OLS construction (see Figure 7a);"),
+          tr("fitted minus M0 reference: %+.2f pp.")),
           m12$fitted_share_pct, m12$implied_difference_pp),
-        "Point estimates only; not identified causal counterfactuals."
+        tr("Point estimates only; not identified causal counterfactuals.")
       ))
     ) +
     theme_report()
@@ -1001,4 +1122,12 @@ run_script21 <- function() {
   invisible(NULL)
 }
 
-run_script21()
+# Default preserves the original English behavior. Spanish exports never
+# overwrite the English files. Set SEMICON_FIG_LANGUAGE=both to render both.
+local({
+  language <- Sys.getenv("SEMICON_FIG_LANGUAGE", "en")
+  stopifnot(language %in% c("en", "es", "both"))
+  for (lang in if (language == "both") c("en", "es") else language) {
+    run_script21(lang)
+  }
+})
