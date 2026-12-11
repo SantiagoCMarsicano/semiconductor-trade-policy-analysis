@@ -9,7 +9,7 @@
 #   - Use a fixed regional color palette across every figure.
 #
 # Outputs:
-#   output/figures/3mma_eda/*.png
+#   output/figures/EN/phase2/3mma_eda/*.png
 #   output/tables/phase2/eda_*.csv
 #
 # Important:
@@ -56,7 +56,7 @@ data_path <- file.path(
 )
 
 figures_dir <- file.path(
-  "output", "figures", "3mma_eda"
+  "output", "figures", "EN", "phase2", "3mma_eda"
 )
 
 tables_dir <- file.path(

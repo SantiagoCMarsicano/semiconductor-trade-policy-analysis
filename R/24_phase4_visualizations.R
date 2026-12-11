@@ -14,7 +14,7 @@ run_script24 <- function(language = c("es", "en")) {
 
   input <- "data/processed/quarterly_series_2010_2025.csv"
   tables <- "output/tables/phase4/integration23"
-  figure_root <- if (es) "output/figures/informe_es/phase4" else "output/figures/phase4"
+  figure_root <- if (es) "output/figures/ES/phase4" else "output/figures/EN/phase4"
 
   read_table <- function(path, cols) {
     if (!file.exists(path)) stop("Missing stored input: ", path)

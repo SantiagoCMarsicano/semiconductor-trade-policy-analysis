@@ -244,7 +244,7 @@ The U.S.–China trade and technology rivalry coincides in time with a slowdown 
 
 - Script: `R/20_policy_intervention_models.R`, stages `calibration` and `estimation` (seed 20261128 for the simulations).
 - Outputs: `output/tables/phase3/intervention20/` — `01_world_regional_context.csv`, `02_china_annual_context.csv`, `03_quarterly_china_series.csv`, `04_analytical_mde.csv`, `05_power_and_size.csv`, `06_growth_decomposition.csv`, `07_intervention_results.csv`, `08_date_sensitivity_profile.csv`, `09_residual_diagnostics.csv`, `10_illustrative_share_paths.csv`, `11_economic_scenarios.csv`, `12_m0_share_translation.csv`, `13_model_coefficients.csv`.
-- Figures: `R/21_policy_intervention_visualizations.R` → `output/figures/phase3/intervention21/`. The script reads script 20's outputs and estimates nothing.
+- Figures: `R/21_policy_intervention_visualizations.R` → `output/figures/EN/phase3/intervention21/`. The script reads script 20's outputs and estimates nothing.
 
 ## Sources
 

@@ -14,7 +14,7 @@
 #   2015-01 to 2025-12
 #
 # Outputs:
-#   output/figures/monthly_vs_3mma/*.png
+#   output/figures/EN/phase2/monthly_vs_3mma/*.png
 #   output/tables/phase2/monthly_vs_3mma_*.csv
 #
 # Visual convention:
@@ -59,7 +59,7 @@ mma3_path <- file.path(
 
 figures_dir <- file.path(
   "output", "figures",
-  "monthly_vs_3mma"
+  "EN", "phase2", "monthly_vs_3mma"
 )
 
 tables_dir <- file.path(
@@ -541,4 +541,4 @@ print(
 )
 
 cat("\nFiles created in output/tables/phase2/.\n")
-cat("Figures saved to output/figures/monthly_vs_3mma/.\n")
+cat("Figures saved to output/figures/EN/phase2/monthly_vs_3mma/.\n")

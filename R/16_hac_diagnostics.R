@@ -66,7 +66,7 @@ data_path <- file.path(
 )
 
 tables_dir <- file.path(
-  "output", "tables", "phase3"
+  "output", "tables", "phase3", "exploratory14_16"
 )
 
 dir.create(tables_dir, recursive = TRUE, showWarnings = FALSE)
@@ -544,7 +544,7 @@ cat("     not be used as primary inferential evidence.\n")
 cat("  5. This diagnostic does not change Bai-Perron break dates by itself.\n\n")
 
 cat("Tables written to:\n")
-cat("  output/tables/phase3/china_hac_covariance_diagnostics.csv\n")
-cat("  output/tables/phase3/china_hac_supf_sensitivity.csv\n")
-cat("  output/tables/phase3/china_hac_bandwidth_diagnostics.csv\n")
-cat("  output/tables/phase3/china_hac_inferential_stability.csv\n")
+cat("  output/tables/phase3/exploratory14_16/china_hac_covariance_diagnostics.csv\n")
+cat("  output/tables/phase3/exploratory14_16/china_hac_supf_sensitivity.csv\n")
+cat("  output/tables/phase3/exploratory14_16/china_hac_bandwidth_diagnostics.csv\n")
+cat("  output/tables/phase3/exploratory14_16/china_hac_inferential_stability.csv\n")

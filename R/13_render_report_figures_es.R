@@ -12,7 +12,7 @@
 #   data/processed/wsts_3mma_2010_2025.csv
 #
 # Output root:
-#   output/figures/informe_es/
+#   output/figures/ES/phase2/
 #
 # Subfolders:
 #   3mma_eda/
@@ -63,7 +63,7 @@ wsts_3mma_path <- file.path(
 )
 
 output_root <- file.path(
-  "output", "figures", "informe_es"
+  "output", "figures", "ES", "phase2"
 )
 
 folders <- list(
@@ -1308,7 +1308,7 @@ cat("FIGURAS EN ESPAÑOL PARA INFORME COMPLETADAS\n")
 cat("========================================\n\n")
 
 cat("Carpeta raíz:\n")
-cat("- output/figures/informe_es/\n\n")
+cat("- output/figures/ES/phase2/\n\n")
 
 cat("Subcarpetas creadas:\n")
 cat("- 3mma_eda/\n")

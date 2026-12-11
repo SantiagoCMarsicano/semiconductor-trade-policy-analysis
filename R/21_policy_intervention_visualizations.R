@@ -23,9 +23,9 @@ run_script21 <- function(language = c("en", "es")) {
 
   input_dir <- "output/tables/phase3/intervention20"
   output_dir <- if (language == "es") {
-    "output/figures/informe_es/phase3/intervention21"
+    "output/figures/ES/phase3/intervention21"
   } else {
-    "output/figures/phase3/intervention21"
+    "output/figures/EN/phase3/intervention21"
   }
 
   fig_dpi <- 300

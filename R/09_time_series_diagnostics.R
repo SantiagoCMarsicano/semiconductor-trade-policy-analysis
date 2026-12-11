@@ -8,7 +8,7 @@
 #
 # Reproducibility:
 #   Input  : data/processed/sia_regional_3mma_2015_2025.csv
-#   Figures: output/figures/3mma_diagnostics/
+#   Figures: output/figures/EN/phase2/3mma_diagnostics/
 #   Tables : output/tables/phase2/
 #
 # Statistical conventions:
@@ -73,7 +73,7 @@ data_path <- file.path(
 figures_dir <- file.path(
   "output",
   "figures",
-  "3mma_diagnostics"
+  "EN", "phase2", "3mma_diagnostics"
 )
 
 tables_dir <- file.path(

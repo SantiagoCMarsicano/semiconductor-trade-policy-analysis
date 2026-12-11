@@ -42,7 +42,7 @@ table_dir <- file.path(
 figure_dir <- file.path(
   "output",
   "figures",
-  "phase4",
+  "EN", "phase4",
   "integration22"
 )
 

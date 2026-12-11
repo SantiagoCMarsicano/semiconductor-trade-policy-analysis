@@ -42,7 +42,7 @@ data_path <- file.path(
 
 figures_dir <- file.path(
   "output", "figures",
-  "wsts_monthly_diagnostics"
+  "EN", "phase2", "wsts_monthly_diagnostics"
 )
 
 tables_dir <- file.path(
@@ -620,5 +620,5 @@ print(
 
 cat("\nFiles created in output/tables/phase2/.\n")
 cat(
-  "Diagnostic figures saved to output/figures/wsts_monthly_diagnostics/.\n"
+  "Diagnostic figures saved to output/figures/EN/phase2/wsts_monthly_diagnostics/.\n"
 )

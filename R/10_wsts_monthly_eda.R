@@ -10,7 +10,7 @@
 #
 # Outputs:
 #   output/tables/phase2/wsts_monthly_*.csv
-#   output/figures/wsts_monthly_eda/*.png
+#   output/figures/EN/phase2/wsts_monthly_eda/*.png
 
 required_packages <- c(
   "dplyr", "readr", "tidyr", "ggplot2",
@@ -40,7 +40,7 @@ data_path <- file.path(
 
 figures_dir <- file.path(
   "output", "figures",
-  "wsts_monthly_eda"
+  "EN", "phase2", "wsts_monthly_eda"
 )
 
 tables_dir <- file.path(
@@ -540,7 +540,7 @@ cat("SERIES SUMMARY\n\n")
 print(series_summary, n = Inf)
 
 cat("\nTables saved to output/tables/phase2/.\n")
-cat("Figures saved to output/figures/wsts_monthly_eda/.\n")
+cat("Figures saved to output/figures/EN/phase2/wsts_monthly_eda/.\n")
 cat(
   "\nNo policy dates or causal claims are introduced in this script.\n"
 )

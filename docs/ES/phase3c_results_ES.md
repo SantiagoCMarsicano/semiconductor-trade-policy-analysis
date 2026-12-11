@@ -80,13 +80,13 @@
 
 Las ventas nominales aumentaron aproximadamente 69,7% entre 2018 y 2025, aunque el recorrido incluyó contracciones pronunciadas en 2019 y 2023. Como la serie está expresada en dólares corrientes, sus variaciones también reflejan cambios de precios y de composición de los productos. (Figura 1).
 
-![Mercado mundial de semiconductores](../../output/figures/phase3/intervention21/fig01_global_market.png)
+![Mercado mundial de semiconductores](../../output/figures/ES/phase3/intervention21/fig01_global_market.png)
 
 ### 3.2 Redistribución regional
 
 La participación de **Asia Pacific** en las ventas mundiales alcanzó un máximo de aproximadamente 62,5% en 2019. Entre 2021 y 2024, bajó de 61,70% a 53,51% (−8,19 puntos porcentuales), mientras que la participación de **Americas** aumentó de 21,85% a 30,94% (+9,09 puntos porcentuales); Europa pasó de 8,59% a 8,13% (−0,46 puntos) y Japón, de 7,86% a 7,41% (−0,45 puntos). Dado que WSTS clasifica las ventas según el destino del envío, estas cifras indican a qué regiones se enviaron los chips. No muestran dónde se fabricaron ni permiten evaluar los efectos de políticas industriales. (Figura 2).
 
-![Participaciones regionales](../../output/figures/phase3/intervention21/fig02_regional_shares.png)
+![Participaciones regionales](../../output/figures/ES/phase3/intervention21/fig02_regional_shares.png)
 
 ### 3.3 Posición de China dentro de China + AP Other
 
@@ -118,7 +118,7 @@ El cambio en el crecimiento relativo estimado por M0, en cambio, comienza alrede
 
 **2025.** Las ventas destinadas a ambas regiones aumentaron: 17,7% en China y 44,3% en AP Other. Como AP Other creció más rápido, la participación de China bajó 5,08 pp, hasta 49,78%. Esto no se debió a una caída absoluta de las ventas destinadas a China. El dato de 2025 corresponde a una primera publicación. **No se atribuye** el crecimiento de AP Other a la memoria, la inteligencia artificial ni a otro factor específico: para evaluar esas explicaciones se necesitarían datos por categoría de producto, que esta fase no utiliza. (Figura 3).
 
-![Posición relativa de China](../../output/figures/phase3/intervention21/fig03_china_relative_position.png)
+![Posición relativa de China](../../output/figures/ES/phase3/intervention21/fig03_china_relative_position.png)
 
 ## 4. Modelo principal de intervención (M0)
 
@@ -165,7 +165,7 @@ Tasas de crecimiento implícitas en el modelo, con ponderaciones estacionales ig
 
 **Lectura.** Según las estimaciones puntuales, la mayor parte de la desaceleración relativa corresponde a China. Las ventas destinadas a AP Other tampoco se aceleraron; su crecimiento se habría moderado levemente. Sin embargo, los intervalos de confianza de ambos componentes incluyen el cero, por lo que esta descomposición orienta la interpretación, pero no permite una conclusión firme. Las dos series pueden reflejar tanto el ciclo mundial como factores propios de cada región; el cociente solo elimina los movimientos proporcionales que comparten. (Figura 4).
 
-![Descomposición del crecimiento](../../output/figures/phase3/intervention21/fig04_growth_decomposition.png)
+![Descomposición del crecimiento](../../output/figures/ES/phase3/intervention21/fig04_growth_decomposition.png)
 
 ## 7. Robustez y diagnósticos
 
@@ -188,7 +188,7 @@ Tasas de crecimiento implícitas en el modelo, con ponderaciones estacionales ig
 - La especificación principal no se modificó a partir de los resultados de las variantes: se mantiene M0 desde 2018Q3 con errores estándar HAC(1).
 - (Figura 5).
 
-![Estimaciones de intervención](../../output/figures/phase3/intervention21/fig05_intervention_estimates.png)
+![Estimaciones de intervención](../../output/figures/ES/phase3/intervention21/fig05_intervention_estimates.png)
 
 ### 7.2 Sensibilidad a la fecha del quiebre (exploratoria)
 
@@ -205,7 +205,7 @@ Tasas de crecimiento implícitas en el modelo, con ponderaciones estacionales ig
 - Para las fechas distintas de 2018Q3, las ventanas de comparación incluyen el evento real. Por eso, el ejercicio es una búsqueda exploratoria de posibles fechas de quiebre y no una prueba placebo limpia. Como no se calibró la distribución del valor máximo de |t| entre estos cortes superpuestos, no corresponde aplicar al máximo seleccionado los valores críticos de cada fecha por separado.
 - El p-valor nominal de 0,045 para `M0_2018Q4` corresponde al mayor valor absoluto de t del perfil. No debe interpretarse como un resultado ajustado por la búsqueda de la fecha de quiebre. (Figura 6).
 
-![Sensibilidad de fechas con signo](../../output/figures/phase3/intervention21/fig06_date_sensitivity.png)
+![Sensibilidad de fechas con signo](../../output/figures/ES/phase3/intervention21/fig06_date_sensitivity.png)
 
 ### 7.3 Diagnósticos residuales
 
@@ -228,9 +228,9 @@ Participación trimestral de China dentro de China + AP Other en 2024Q4:
 
 **Estos escenarios no son contrafactuales causales identificados ni pérdidas atribuibles a una política.** El primer escenario prolonga durante 26 trimestres el crecimiento estimado a partir de solo 13 cambios previos. Su plausibilidad económica es incierta. La transformación logística mantiene las participaciones dentro del intervalo de 0% a 100%. El segundo escenario muestra la diferencia respecto de una trayectoria en la que el cociente permanece constante desde 2018Q2. Todas las trayectorias son ilustraciones basadas en estimaciones puntuales, sin bandas de incertidumbre. (Figuras 7a–7b).
 
-![Trayectorias trimestrales ilustrativas](../../output/figures/phase3/intervention21/fig07a_scenario_paths.png)
+![Trayectorias trimestrales ilustrativas](../../output/figures/ES/phase3/intervention21/fig07a_scenario_paths.png)
 
-![Participaciones finales de los escenarios](../../output/figures/phase3/intervention21/fig07b_scenario_final_shares.png)
+![Participaciones finales de los escenarios](../../output/figures/ES/phase3/intervention21/fig07b_scenario_final_shares.png)
 
 ## 9. Interpretación económica
 
@@ -262,7 +262,7 @@ La rivalidad comercial y tecnológica entre Estados Unidos y China coincide en e
 
 - Script: `R/20_policy_intervention_models.R`, etapas `calibration` y `estimation` (semilla 20261128 para las simulaciones).
 - Salidas: `output/tables/phase3/intervention20/`: `01_world_regional_context.csv`, `02_china_annual_context.csv`, `03_quarterly_china_series.csv`, `04_analytical_mde.csv`, `05_power_and_size.csv`, `06_growth_decomposition.csv`, `07_intervention_results.csv`, `08_date_sensitivity_profile.csv`, `09_residual_diagnostics.csv`, `10_illustrative_share_paths.csv`, `11_economic_scenarios.csv`, `12_m0_share_translation.csv` y `13_model_coefficients.csv`.
-- Figuras: `R/21_policy_intervention_visualizations.R` → `output/figures/phase3/intervention21/`. El script lee las tablas del script 20 y no estima modelos.
+- Figuras: `R/21_policy_intervention_visualizations.R` → `output/figures/ES/phase3/intervention21/`. El script lee las tablas del script 20 y no estima modelos.
 
 ## Fuentes
 

@@ -74,11 +74,11 @@ data_path <- file.path(
 )
 
 tables_dir <- file.path(
-  "output", "tables", "phase3"
+  "output", "tables", "phase3", "exploratory14_16"
 )
 
 figures_dir <- file.path(
-  "output", "figures", "china_structural_breaks"
+  "output", "figures", "EN", "phase3", "china_structural_breaks"
 )
 
 dir.create(tables_dir, recursive = TRUE, showWarnings = FALSE)
