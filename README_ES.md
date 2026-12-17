@@ -6,7 +6,9 @@
 
 Proyecto de investigación econométrica aplicada sobre la evolución del mercado mundial de semiconductores, la distribución geográfica de las ventas y la posición relativa de China en el contexto de la rivalidad comercial y tecnológica entre Estados Unidos y China.
 
-El trabajo reúne la construcción y validación de datos, el análisis de series temporales, la revisión de fuentes institucionales y la aplicación de métodos econométricos en R. La investigación empírica está cerrada. El repositorio conserva el inglés como versión predeterminada y ofrece traducciones al español; la adaptación bilingüe de las figuras se prepara como etapa editorial posterior.
+El trabajo reúne la construcción y validación de datos, el análisis de series temporales, la revisión de fuentes institucionales y la aplicación de métodos econométricos en R.
+
+[Informe final en español (PDF)](reports/ES/Semiconductores_II_Informe_Final.pdf) · [Full report in English (PDF)](reports/EN/Semiconductors_II_Final_Report.pdf)
 
 ## Pregunta de investigación
 
@@ -21,10 +23,11 @@ El diseño identifica patrones descriptivos y asociaciones históricas. No estim
 | Mercado mundial | Las ventas nominales aumentaron de USD 468,8 mil millones en 2018 a USD 795,6 mil millones en 2025 (+69,7%). |
 | Distribución regional | Asia Pacific alcanzó una participación máxima de 62,5% en 2019. Luego bajó de 61,7% en 2021 a 53,5% en 2024. En ese intervalo, Americas ganó 9,1 puntos porcentuales. |
 | Posición relativa de China | La participación de China dentro de China + Asia Pacific Other pasó de 49,0% en 2015 a 56,0% en 2018 y 56,1% en 2021; en 2024 fue de 54,9%. El 49,8% de 2025 corresponde a una primera publicación, con un horizonte de revisión distinto. |
+| Quiebres estructurales | La búsqueda trimestral con controles estacionales y dinámica autorregresiva no confirmó los indicios iniciales de un quiebre del crecimiento a fines de 2018. |
 | Modelo de intervención | M0 estima que, desde 2018Q3, el factor de crecimiento anual del cociente China/AP Other fue 10,6% menor (IC nominal del 95%: −20,7% a +0,8%; p-valor HAC(1) = 0,0667). La hipótesis nula no se rechaza al 5%. |
 | Cointegración | Con 40 trimestres, no se encontró evidencia suficiente de cointegración, ni con el vector fijo (1, −1) ni con un vector estimado mediante Engle–Granger (p-valor obtenido mediante bootstrap = 0,4265). |
 
-WSTS asigna las ventas regionales según el **destino del envío** (cliente, distribuidor o consignatario), no según la dirección de facturación ni el lugar de producción. La categoría «China» incluye China continental, Hong Kong y Macao.
+WSTS asigna las ventas regionales según el **destino del envío** (cliente, distribuidor o consignatario), no según la dirección de facturación ni el lugar de producción. La categoría «China» incluye China continental, Hong Kong y Macao. Asia Pacific Other (AP Other) comprende el resto de la región Asia Pacific de WSTS.
 
 ## Datos y metodología
 
@@ -36,7 +39,11 @@ WSTS asigna las ventas regionales según el **destino del envío** (cliente, dis
 
 **Herramientas:** R, `ggplot2`, `strucchange`, `tseries`, `sandwich`, Git y GitHub.
 
-**Estrategia empírica:** construcción y auditoría de series; análisis descriptivo y estacional; pruebas de quiebres estructurales; cronología institucional; modelos de intervención; pruebas de raíces unitarias e integración; y prueba residual de cointegración de Engle–Granger con bootstrap.
+La muestra principal de China y AP Other abarca 40 trimestres (2015Q1–2024Q4). Para construir los totales trimestrales multipliqué por tres las medias móviles de cierre de cada trimestre. Así obtuve 39 variaciones trimestrales sin solapamiento.
+
+- **Quiebres estructurales.** Busqué posibles cambios en el crecimiento con una prueba supF, bootstrap iid y wild (399 réplicas por esquema) y ajuste de Holm para los tres contrastes principales.
+- **Intervención.** Tomé 2018Q3 como referencia por la entrada en vigor de los primeros aranceles de la Sección 301. Usé simulaciones de Monte Carlo para evaluar el tamaño y la potencia de las pruebas, y errores estándar HAC de Newey–West con un rezago para la inferencia principal.
+- **Relación de largo plazo.** Apliqué pruebas ADF estacionales con bootstrap de residuos (999 réplicas) y una prueba de Engle–Granger con bootstrap VAR-sieve de innovaciones emparejadas (1.999 réplicas).
 
 ## Fases del proyecto
 
@@ -70,9 +77,10 @@ La Fase 3C utiliza una fecha institucional dentro de un diseño retrospectivo. S
 R/                  Scripts de procesamiento, análisis y visualización
 data/processed/     Series de mercado armonizadas para el análisis
 data/manual/        Registro de eventos y fuentes
-docs/               Diseño, cronología, protocolos e informes
+docs/               Diseño, cronología, protocolos e informes preliminares
 output/tables/      Validaciones, diagnósticos y resultados de los modelos
 output/figures/     Figuras exploratorias y de investigación
+reports/            Informes finales en español (ES/) e inglés (EN/)
 ```
 
 Scripts principales de las etapas finales:
@@ -91,4 +99,4 @@ El análisis utiliza ventas nominales agregadas, una muestra trimestral corta y 
 ---
 
 **Autor:** Santiago Castillo Marsicano  
-**Estado:** diciembre de 2026 — análisis de las fases 1–5 completado; documentación textual bilingüe en revisión final; figuras bilingües y presentación en el portfolio pendientes.
+**Estado:** proyecto completado en diciembre de 2026. Informes y figuras disponibles en español e inglés.

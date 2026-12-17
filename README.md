@@ -6,7 +6,9 @@
 
 An applied-econometrics research project examining the evolution of the global semiconductor market, the regional distribution of shipment destinations, and China's relative position within Asia Pacific during the U.S.–China trade and technology rivalry.
 
-The project combines data construction and validation, time-series analysis, institutional policy research, intervention models, and integration and cointegration diagnostics in R. The empirical work is complete; the remaining work is editorial and presentational.
+The project combines data construction and validation, time-series analysis, institutional policy research, intervention models, and integration and cointegration diagnostics in R.
+
+[Full report in English (PDF)](reports/EN/Semiconductors_II_Final_Report.pdf) · [Informe final en español (PDF)](reports/ES/Semiconductores_II_Informe_Final.pdf)
 
 ## Research question
 
@@ -21,10 +23,11 @@ The analysis documents historical patterns and statistical associations. It does
 | Global market | Nominal worldwide sales rose from USD 468.8 billion in 2018 to USD 795.6 billion in 2025 (+69.7%). |
 | Regional distribution | Asia Pacific's share peaked at approximately 62.5% in 2019, then fell from 61.7% in 2021 to 53.5% in 2024. The Americas gained about 9.1 percentage points over 2021–2024. |
 | China's relative position | China's share within China + Asia Pacific Other rose from 49.0% in 2015 to 56.0% in 2018 and 56.1% in 2021, before easing to 54.9% in 2024. The 2025 first-release figure is 49.8% and has a different revision horizon. |
+| Structural breaks | The quarterly search with seasonal controls and autoregressive dynamics did not confirm the initial evidence of a growth break in late 2018. |
 | Intervention model | M0 estimates that the annual growth factor of the China / AP Other ratio was 10.6% lower from 2018Q3 onward (nominal 95% CI: −20.7% to +0.8%; HAC(1) p = 0.0667). The null is not rejected at 5%. |
 | Long-run relationship | With 40 quarterly observations, the tests provide insufficient evidence of cointegration, both for the fixed (1, −1) vector and for an estimated Engle–Granger vector (bootstrap p = 0.4265). |
 
-WSTS regional sales are assigned by **shipment destination** (customer, distributor or consignee), not by billing address or production location. The category “China” includes mainland China, Hong Kong and Macao. “Asia Pacific Other” covers the remainder of the WSTS Asia Pacific region.
+WSTS regional sales are assigned by **shipment destination** (customer, distributor or consignee), not by billing address or production location. The category “China” includes mainland China, Hong Kong and Macao. “Asia Pacific Other” (AP Other) covers the remainder of the WSTS Asia Pacific region.
 
 ## Data and methods
 
@@ -36,7 +39,11 @@ WSTS regional sales are assigned by **shipment destination** (customer, distribu
 
 **Tools:** R, `ggplot2`, `strucchange`, `tseries`, `sandwich`, Git and GitHub.
 
-**Empirical workflow:** data construction and audit; descriptive and seasonal diagnostics; structural-break reassessment; policy chronology; intervention analysis; unit-root and integration diagnostics; and a bootstrap Engle–Granger residual test.
+The main sample for China and AP Other covers 40 quarters (2015Q1–2024Q4). I multiplied each quarter-end three-month moving average by three to obtain non-overlapping quarterly totals, yielding 39 quarterly changes.
+
+- **Structural breaks.** I tested for changes in growth using a supF test with iid and wild bootstrap inference (399 replications per scheme) and Holm’s adjustment across the three main tests.
+- **Intervention.** I used 2018Q3 as the reference date because the first Section 301 tariffs took effect that quarter. I used Monte Carlo simulations to assess test size and power and Newey–West HAC standard errors with one lag for the main inference.
+- **Long-run relationship.** I used seasonal ADF tests with a residual bootstrap (999 replications) and an Engle–Granger test with a paired-innovation VAR-sieve bootstrap (1,999 replications).
 
 ## Research stages
 
@@ -64,11 +71,12 @@ WSTS regional sales are assigned by **shipment destination** (customer, distribu
 
 ```text
 R/                  Data-processing, econometric and visualisation scripts
-data/processed/    Harmonised market series used in the analysis
- data/manual/       Policy-event registry and source metadata
- docs/              Research design, chronology, protocols and reports
- output/tables/     Validation, diagnostics and model results
- output/figures/    Exploratory and research figures
+data/processed/     Harmonised market series used in the analysis
+data/manual/        Policy-event registry and source metadata
+docs/               Research design, chronology, protocols and preliminary reports
+output/tables/      Validation, diagnostics and model results
+output/figures/     Exploratory and research figures
+reports/            Final reports in English (EN/) and Spanish (ES/)
 ```
 
 Final-stage scripts:
@@ -87,4 +95,4 @@ The analysis uses nominal aggregate sales, a short quarterly sample and a retros
 ---
 
 **Author:** Santiago Castillo Marsicano  
-**Status:** December 2026 — empirical analysis and synthesis complete; bilingual text documentation in final review; bilingual figures and portfolio presentation remain in progress.
+**Status:** completed in December 2026. Reports and figures are available in English and Spanish.
